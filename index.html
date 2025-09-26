@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Photo Frame Gallery</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+    }
+    .hidden {
+      display: none;
+    }
+  </style>
+</head>
+<body class="bg-stone-100 text-stone-800 antialiased">
+
+  <!-- Header -->
+  <header class="bg-stone-800 text-white p-6 text-center rounded-b-xl shadow-lg">
+    <h1 class="text-4xl font-extrabold tracking-tight md:text-5xl lg:text-6xl">Photo Frame Gallery</h1>
+    <p class="mt-2 text-xl font-light">Handcrafted items for your home and heart</p>
+  </header>
+
+  <!-- Navigation -->
+  <nav class="bg-stone-700 text-white p-4 text-center sticky top-0 z-50 shadow-md">
+    <a href="#home" class="mx-3 md:mx-6 font-bold hover:text-orange-300 transition-colors">Home</a>
+    <a href="#shop" class="mx-3 md:mx-6 font-bold hover:text-orange-300 transition-colors">Gallery</a>
+    <a href="#contact" class="mx-3 md:mx-6 font-bold hover:text-orange-300 transition-colors">Contact</a>
+  </nav>
+
+  <main class="container mx-auto p-4 md:p-8">
+
+    <!-- Hero Section -->
+    <section id="home" class="text-center py-16 px-4 bg-stone-200 rounded-3xl shadow-lg">
+      <h2 class="text-4xl font-bold mb-4 text-stone-900">A Frame for Every Memory</h2>
+      <p class="text-lg text-stone-600 max-w-2xl mx-auto">
+        Our gallery features a range of beautiful, handcrafted photo frames, each a unique piece of art. Choose a design that perfectly complements your space and captures the essence of a moment.
+      </p>
+    </section>
+
+    <!-- Product Grid Section -->
+    <section id="product-list" class="pt-16 pb-8">
+      <h2 class="text-center text-3xl font-bold mb-8 text-stone-900" id="shop">Our Collection</h2>
+      <div id="product-gallery" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-8">
+        <!-- Products will be injected here by JavaScript -->
+      </div>
+    </section>
+
+    <!-- Product Details Section (initially hidden) -->
+    <section id="product-details" class="hidden pt-16 pb-8">
+      <button id="back-button" class="flex items-center text-stone-600 hover:text-stone-900 transition-colors mb-6">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-left mr-2">
+          <path d="m12 19-7-7 7-7"/><path d="M19 12H5"/>
+        </svg>
+        Back to Gallery
+      </button>
+
+      <div id="product-detail-content" class="bg-white p-6 md:p-10 rounded-3xl shadow-lg flex flex-col md:flex-row gap-8">
+        <!-- Product details will be injected here by JavaScript -->
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer id="contact" class="bg-stone-800 text-white p-6 text-center mt-8 rounded-t-xl shadow-lg">
+    <p class="text-lg">Contact: +91-9731645682</p>
+    <p class="mt-2 text-sm">&copy; 2025 Photo Frame Gallery. All rights reserved.</p>
+  </footer>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+
+      const products = [
+        {
+          id: 'rustic-wood-frame',
+          name: 'Rustic Wood Frame',
+          price: '₹1,500',
+          image: 'https://placehold.co/400x300/a39276/fff?text=Rustic+Frame',
+          description: 'A rustic-style wooden frame with a weathered finish, perfect for showcasing landscapes and family photos.',
+          dimensions: 'Fits 5x7 inch photos',
+          additionalImages: [
+            'https://placehold.co/400x300/a39276/fff?text=Rustic+Frame+2',
+            'https://placehold.co/400x300/a39276/fff?text=Rustic+Frame+3'
+          ]
+        },
+        {
+          id: 'elegant-silver-frame',
+          name: 'Elegant Silver Frame',
+          price: '₹2,200',
+          image: 'https://placehold.co/400x300/c0c0c0/000?text=Silver+Frame',
+          description: 'A classic silver-plated frame with intricate detailing, ideal for wedding photos and portraits.',
+          dimensions: 'Fits 8x10 inch photos',
+          additionalImages: [
+            'https://placehold.co/400x300/c0c0c0/000?text=Silver+Frame+2',
+            'https://placehold.co/400x300/c0c0c0/000?text=Silver+Frame+3'
+          ]
+        },
+        {
+          id: 'modern-black-frame',
+          name: 'Modern Black Frame',
+          price: '₹950',
+          image: 'https://placehold.co/400x300/333333/fff?text=Black+Frame',
+          description: 'A sleek, minimalist black frame that creates a bold contrast, making your photo the center of attention.',
+          dimensions: 'Fits 4x6 inch photos',
+          additionalImages: [
+            'https://placehold.co/400x300/333333/fff?text=Black+Frame+2',
+            'https://placehold.co/400x300/333333/fff?text=Black+Frame+3'
+          ]
+        },
+        {
+          id: 'ornate-gold-frame',
+          name: 'Ornate Gold Frame',
+          price: '₹2,800',
+          image: 'https://placehold.co/400x300/d4af37/fff?text=Gold+Frame',
+          description: 'An exquisitely detailed gold frame that adds a touch of vintage glamour and luxury to any space.',
+          dimensions: 'Fits 5x7 inch photos',
+          additionalImages: [
+            'https://placehold.co/400x300/d4af37/fff?text=Gold+Frame+2',
+            'https://placehold.co/400x300/d4af37/fff?text=Gold+Frame+3'
+          ]
+        },
+        {
+          id: 'distressed-white-frame',
+          name: 'Distressed White Frame',
+          price: '₹1,300',
+          image: 'https://placehold.co/400x300/e9e4d5/5a5a5a?text=White+Frame',
+          description: 'A charming, distressed white frame with a shabby-chic feel, perfect for casual and cozy settings.',
+          dimensions: 'Fits 6x8 inch photos',
+          additionalImages: [
+            'https://placehold.co/400x300/e9e4d5/5a5a5a?text=White+Frame+2',
+            'https://placehold.co/400x300/e9e4d5/5a5a5a?text=White+Frame+3'
+          ]
+        },
+        {
+          id: 'minimalist-walnut-frame',
+          name: 'Minimalist Walnut Frame',
+          price: '₹1,900',
+          image: 'https://placehold.co/400x300/5a3825/fff?text=Walnut+Frame',
+          description: 'A simple and elegant walnut-finish frame that complements modern decor and highlights the beauty of the photo within.',
+          dimensions: 'Fits 8x10 inch photos',
+          additionalImages: [
+            'https://placehold.co/400x300/5a3825/fff?text=Walnut+Frame+2',
+            'https://placehold.co/400x300/5a3825/fff?text=Walnut+Frame+3'
+          ]
+        }
+      ];
+
+      const productGallery = document.getElementById('product-gallery');
+      const productListSection = document.getElementById('product-list');
+      const productDetailsSection = document.getElementById('product-details');
+      const productDetailContent = document.getElementById('product-detail-content');
+      const backButton = document.getElementById('back-button');
+
+      // Function to render the main product gallery
+      function renderProductGallery() {
+        productGallery.innerHTML = ''; // Clear existing content
+        products.forEach(product => {
+          const productElement = document.createElement('div');
+          productElement.className = 'bg-white p-6 rounded-2xl shadow-xl transition-transform hover:scale-105';
+          productElement.innerHTML = `
+            <img src="${product.image}" alt="${product.name}" class="w-full h-48 object-cover rounded-xl mb-4 shadow-sm" onerror="this.onerror=null;this.src='https://placehold.co/400x300?text=Image+Not+Found';" />
+            <h3 class="text-xl font-semibold text-stone-900">${product.name}</h3>
+            <p class="text-lg font-medium text-stone-600 mb-4">${product.price}</p>
+            <div class="flex space-x-2">
+              <button data-id="${product.id}" class="view-btn bg-stone-700 text-white px-6 py-2 rounded-full shadow-md hover:bg-stone-900 transition-colors">View</button>
+              <button data-name="${product.name}" class="order-btn bg-green-600 text-white px-6 py-2 rounded-full shadow-md hover:bg-green-700 transition-colors">Place Order</button>
+            </div>
+          `;
+          productGallery.appendChild(productElement);
+        });
+
+        // Add event listeners for the new buttons
+        document.querySelectorAll('.view-btn').forEach(button => {
+          button.addEventListener('click', (e) => showProductDetails(e.target.dataset.id));
+        });
+        document.querySelectorAll('.order-btn').forEach(button => {
+          button.addEventListener('click', (e) => placeOrder(e.target.dataset.name));
+        });
+      }
+
+      // Function to show the product details page
+      function showProductDetails(productId) {
+        const product = products.find(p => p.id === productId);
+        if (!product) return;
+
+        productListSection.classList.add('hidden');
+        productDetailsSection.classList.remove('hidden');
+
+        const additionalImagesHtml = product.additionalImages.map(img =>
+          `<img src="${img}" alt="${product.name} detail" class="w-full h-auto object-cover rounded-xl shadow-sm" onerror="this.onerror=null;this.src='https://placehold.co/400x300?text=Image+Not+Found';" />`
+        ).join('');
+
+        productDetailContent.innerHTML = `
+          <div class="md:w-1/2 space-y-4">
+            <img src="${product.image}" alt="${product.name}" class="w-full h-auto object-cover rounded-3xl shadow-xl" onerror="this.onerror=null;this.src='https://placehold.co/800x600?text=Image+Not+Found';" />
+            <div class="grid grid-cols-2 gap-4">
+              ${additionalImagesHtml}
+            </div>
+          </div>
+          <div class="md:w-1/2 md:pl-8">
+            <h1 class="text-3xl font-bold text-stone-900 mb-2">${product.name}</h1>
+            <p class="text-2xl font-semibold text-stone-700 mb-6">${product.price}</p>
+            <h3 class="text-xl font-bold text-stone-900 mt-6 mb-2">Description</h3>
+            <p class="text-stone-600 leading-relaxed">${product.description}</p>
+            <h3 class="text-xl font-bold text-stone-900 mt-6 mb-2">Dimensions</h3>
+            <p class="text-stone-600">${product.dimensions}</p>
+
+            <button data-name="${product.name}" class="order-btn mt-8 w-full md:w-auto bg-green-600 text-white px-8 py-3 rounded-full shadow-md hover:bg-green-700 transition-colors text-lg font-bold">
+              Place Order on WhatsApp
+            </button>
+          </div>
+        `;
+
+        // Add event listener for the "Place Order" button on the detail page
+        document.querySelector('#product-detail-content .order-btn').addEventListener('click', (e) => {
+          placeOrder(e.target.dataset.name);
+        });
+      }
+
+      // Function to handle the WhatsApp "Place Order"
+      function placeOrder(productName) {
+        const phoneNumber = '919731645682'; // Indian country code + number
+        const message = encodeURIComponent(`Hello, I would like to place an order for the following product: ${productName}. Please let me know the next steps. Thank you!`);
+        const whatsappUrl = `https://wa.me/${phoneNumber}?text=${message}`;
+        window.open(whatsappUrl, '_blank');
+      }
+
+      // Event listener for the "Back" button
+      backButton.addEventListener('click', () => {
+        productDetailsSection.classList.add('hidden');
+        productListSection.classList.remove('hidden');
+      });
+
+      // Initial render of the product gallery
+      renderProductGallery();
+    });
+  </script>
+
+</body>
+</html>
